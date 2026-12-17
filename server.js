@@ -82,6 +82,9 @@ const allowedOrigins = [
   'http://localhost:3000',
   'https://stargym0205.netlify.app',
   'https://stargympetlad.netlify.app',
+  'https://gymproduct.netlify.app',
+  'https://gym-backend-two-brown.vercel.app',
+  'https://gym-product-backend.onrender.com',
   'https://star-gym-backend.vercel.app',
   'https://star-gym-backend-xi.vercel.app',
   frontendUrl
