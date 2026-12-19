@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const userController = require('../controllers/userController');
-const { protect, requireAccess, hideRevenueForStaff } = require('../middleware/auth');
+const { protect, ownerOnly, requireAccess, hideRevenueForStaff } = require('../middleware/auth');
 const { upload, handleUploadError } = require('../middleware/upload');
 const { uploadToCloudinary } = require('../services/cloudinaryService');
 const { cacheResponse } = require('../middleware/cache');
@@ -25,6 +25,7 @@ router.patch('/approve/:userId', userController.approvePayment);
 router.patch('/:id/trainer', userController.assignTrainer);
 router.patch('/:id', userController.updateUser);
 router.delete('/:id', requireAccess({ action: 'deleteMembers' }), userController.deleteUser);
+router.delete('/:id/passkey', ownerOnly, require('../controllers/webauthnController').resetMemberPasskey);
 router.post('/notify-expired/:userId', userController.notifyExpiredMember);
 router.post('/notify-expiring/:userId', userController.notifyExpiringMember);
 router.patch('/reject-renewal/:userId', userController.rejectRenewal);

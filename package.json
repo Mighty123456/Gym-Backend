@@ -17,6 +17,7 @@
   "description": "",
   "dependencies": {
     "@sentry/node": "^8.55.0",
+    "@simplewebauthn/server": "^14.2.1",
     "@vercel/functions": "^1.6.0",
     "axios": "^1.16.0",
     "bcryptjs": "^3.0.2",

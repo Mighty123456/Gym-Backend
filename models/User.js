@@ -67,6 +67,25 @@ const UserSchema = new mongoose.Schema({
     type: Boolean,
     default: false
   },
+  // WebAuthn / Passkey fingerprint credential (1 member = 1 bound device)
+  passkeyCredential: {
+    credentialID: { type: String, default: null, select: false },
+    publicKey: { type: String, default: null, select: false },
+    counter: { type: Number, default: 0, select: false },
+    transports: { type: [String], default: [], select: false },
+    registeredAt: { type: Date, default: null },
+    deviceLabel: { type: String, default: '' }
+  },
+  passkeyChallenge: {
+    type: String,
+    default: null,
+    select: false
+  },
+  passkeyChallengeAt: {
+    type: Date,
+    default: null,
+    select: false
+  },
   plan: {
     type: String,
     required: [true, 'Please select a plan']

@@ -86,6 +86,13 @@ const SettingsSchema = new mongoose.Schema({
       source: { type: String, enum: ['preset', 'logo', 'custom'], default: 'preset' },
       pwaMode: { type: String, enum: ['dark', 'light', 'tinted'], default: 'dark' }
     },
+    // Optional GPS geofence for mobile fingerprint check-ins
+    geofence: {
+      enabled: { type: Boolean, default: false },
+      latitude: { type: Number, default: null },
+      longitude: { type: Number, default: null },
+      radiusMeters: { type: Number, default: 100, min: 20, max: 2000 }
+    },
     ownerName: { type: String, default: '', trim: true },
     aboutStory: { type: String, default: '', trim: true },
     socialLinks: {

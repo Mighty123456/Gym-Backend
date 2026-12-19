@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const memberAuthController = require('../controllers/memberAuthController');
+const webauthnController = require('../controllers/webauthnController');
 const planController = require('../controllers/planController');
 const userController = require('../controllers/userController');
 const { protectMember } = require('../middleware/auth');
@@ -16,6 +17,13 @@ router.patch('/profile', protectMember, upload.single('photo'), handleUploadErro
 router.get('/attendance-calendar', protectMember, memberAuthController.getMemberMonthlyAttendance);
 router.get('/my-qr', protectMember, memberAuthController.getMemberPersonalQR);
 router.post('/scan-checkin', protectMember, memberAuthController.memberScanCheckIn);
+
+// Mobile Fingerprint (WebAuthn / Passkey) Check-In + Optional GPS Geofence
+router.get('/passkey/status', protectMember, webauthnController.getPasskeyStatus);
+router.post('/passkey/register/options', protectMember, webauthnController.getRegisterOptions);
+router.post('/passkey/register/verify', protectMember, webauthnController.verifyRegister);
+router.post('/passkey/checkin/options', protectMember, checkInLimiter, webauthnController.getCheckInOptions);
+router.post('/passkey/checkin/verify', protectMember, checkInLimiter, webauthnController.verifyCheckIn);
 
 // In-app renewal (same approval flow as the emailed renewal link)
 router.get('/renewal-options', protectMember, userController.memberRenewalOptions);

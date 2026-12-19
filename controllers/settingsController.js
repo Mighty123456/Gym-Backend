@@ -181,6 +181,37 @@ exports.updateSettings = async (req, res) => {
         }
         gymInfoUpdate.theme = nextTheme;
       }
+      if (gymInfoUpdate.geofence && typeof gymInfoUpdate.geofence === 'object') {
+        const g = gymInfoUpdate.geofence;
+        const nextGeo = {};
+        if (g.enabled !== undefined) nextGeo.enabled = Boolean(g.enabled);
+        if (g.latitude !== undefined && g.latitude !== null && g.latitude !== '') {
+          const lat = Number(g.latitude);
+          if (!Number.isFinite(lat) || lat < -90 || lat > 90) {
+            return res.status(400).json({ status: 'error', message: 'Invalid geofence latitude (-90 to 90).' });
+          }
+          nextGeo.latitude = lat;
+        } else if (g.latitude === null || g.latitude === '') {
+          nextGeo.latitude = null;
+        }
+        if (g.longitude !== undefined && g.longitude !== null && g.longitude !== '') {
+          const lng = Number(g.longitude);
+          if (!Number.isFinite(lng) || lng < -180 || lng > 180) {
+            return res.status(400).json({ status: 'error', message: 'Invalid geofence longitude (-180 to 180).' });
+          }
+          nextGeo.longitude = lng;
+        } else if (g.longitude === null || g.longitude === '') {
+          nextGeo.longitude = null;
+        }
+        if (g.radiusMeters !== undefined) {
+          const r = Number(g.radiusMeters);
+          if (!Number.isFinite(r) || r < 20 || r > 2000) {
+            return res.status(400).json({ status: 'error', message: 'Geofence radius must be between 20 and 2000 meters.' });
+          }
+          nextGeo.radiusMeters = Math.round(r);
+        }
+        gymInfoUpdate.geofence = nextGeo;
+      }
       // Deep-merge nested objects (footer.openingHours, footer.socialLinks…): a shallow spread
       // wiped every footer field the client didn't resend
       const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v) && !(v instanceof Date);

@@ -38,7 +38,7 @@ const attendanceSchema = new mongoose.Schema({
   },
   method: {
     type: String,
-    enum: ['qr_scan', 'face_scan', 'hybrid', 'manual_punch', 'pin', 'photo_onboarding'],
+    enum: ['qr_scan', 'face_scan', 'hybrid', 'manual_punch', 'pin', 'photo_onboarding', 'fingerprint'],
     default: 'qr_scan'
   }
 }, {
