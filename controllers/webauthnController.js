@@ -425,6 +425,7 @@ exports.verifyCheckIn = async (req, res) => {
         },
         checkInTime: record.checkInTime,
         status: attStatus,
+        method: 'fingerprint',
       });
     }
 

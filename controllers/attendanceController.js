@@ -274,7 +274,8 @@ exports.publicCheckIn = async (req, res) => {
       type: 'CHECK_IN',
       user: { ...userPayload, phone: user.phone }, // staff-only stream: full number
       checkInTime: punch.checkInTime,
-      status
+      status,
+      method: punch.method
     });
 
     res.status(201).json({

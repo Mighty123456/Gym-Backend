@@ -69,7 +69,7 @@ app.use(helmet({
 
 // Security: Limit requests from same API
 const limiter = rateLimit({
-  max: 300, // Limit each IP to 300 requests per windowMs
+  max: 1000, // Accommodates 3s live Attendance Desk polling + shared gym Wi-Fi
   windowMs: 10 * 60 * 1000, // 10 minutes
   message: 'Too many requests from this IP, please try again in 10 minutes!'
 });
